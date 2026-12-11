@@ -1,0 +1,7 @@
+# Send Docker only what the Dockerfile copies.
+*
+!pyproject.toml
+!README.md
+!src
+**/__pycache__
+**/*.egg-info

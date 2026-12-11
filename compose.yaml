@@ -1,0 +1,14 @@
+# mkdir -p data && docker compose up -d --build, then open http://localhost:7333
+services:
+  cctv-capture:
+    container_name: cctv-capture
+    image: cctv-capture
+    build: .
+    ports:
+      # This computer only, unless .env sets CCTV_CAPTURE_BIND. There is no login.
+      - "${CCTV_CAPTURE_BIND:-127.0.0.1}:7333:7333"
+    volumes:
+      - ./data:/data             # your files, uploads and saved results
+    environment:
+      CCTV_CAPTURE_MAX_UPLOAD_MB: "4096"
+    restart: unless-stopped

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cctv-capture"
+version = "0.1.0"
+description = "Keep the useful frames of fixed-camera video, in the browser or from Python. Built on kuration-sdk."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "kuration-sdk[parquet,video]>=0.1.0,<0.2",    # 0.x: a minor release may change the API
+    "av>=15",
+    "numpy>=1.24",
+    "pillow>=11",
+    "pyarrow>=23.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+cctv-capture = "cctv_capture.server:main"
+
+[tool.setuptools.package-data]
+cctv_capture = ["static/*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
